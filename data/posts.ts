@@ -1,0 +1,161 @@
+import { Post, User } from '../types';
+import { slugify } from '../utils/helpers';
+
+export const initialUsers: User[] = [
+  {
+    id: 'user_1',
+    name: "sumit",
+    slug: slugify("sumit"),
+    avatarUrl: "https://i.pravatar.cc/150?u=sumit",
+    bio: "Full-stack developer and tech enthusiast passionate about building modern web applications and exploring the future of AI.",
+    social: {
+      twitter: "https://x.com/sumit_7678",
+      linkedin: "https://www.linkedin.com/in/sumit-chauhan-a4ba98325/"
+    },
+    password: "Sumit@2024", // Admin password
+    bookmarks: ['post_1', 'post_3'],
+    role: 'admin',
+    badges: ['Admin'],
+  },
+  {
+    id: 'user_2',
+    name: "Jane Smith",
+    slug: slugify("Jane Smith"),
+    avatarUrl: "https://i.pravatar.cc/150?u=janesmith",
+    bio: "Frontend specialist with a love for design systems, user experience, and a good cup of coffee.",
+    social: {
+      twitter: "https://twitter.com/janesmith",
+      linkedin: "https://linkedin.com/in/janesmith"
+    },
+    password: "Jane@2024",
+    bookmarks: [],
+    role: 'author',
+    badges: ['Author'],
+  }
+];
+
+const rawPosts: Omit<Post, 'id' | 'slug' | 'likes' | 'comments' | 'status' | 'views'>[] = [
+  {
+    title: "Top 10 AI Tools for Students in 2025",
+    coverImage: "https://picsum.photos/seed/ai-tools/1200/630",
+    authorId: 'user_1',
+    publishedDate: "2024-07-20",
+    category: "AI",
+    tags: ["AI", "Students", "Productivity", "Education"],
+    excerpt: "Discover the most powerful AI tools that can help students excel in their studies, from research and writing to coding and problem-solving.",
+    content: `The landscape of artificial intelligence is evolving at a breakneck pace, and students are uniquely positioned to benefit from these advancements. In 2025, AI is not just a subject of study but an essential tool for learning and productivity. Here's a curated list of the top 10 AI tools that every student should have in their digital toolkit.\n\n1. **Gemini by Google**: An incredibly versatile large language model that can help with brainstorming, summarizing complex topics, debugging code, and even generating creative text formats. Its conversational nature makes learning interactive and fun.\n\n2. **Notion AI**: Integrated directly into the popular note-taking app, Notion AI helps organize notes, generate summaries, create to-do lists from lecture transcripts, and even draft essays. It’s the ultimate study partner.\n\n3. **GitHub Copilot**: For computer science and engineering students, Copilot is a game-changer. It acts as an AI pair programmer, suggesting code snippets and entire functions right in your editor, helping you learn faster and build more efficiently.\n\n4. **Perplexity AI**: This tool combines a search engine with a conversational AI. It's perfect for research, as it provides direct answers to questions with cited sources, saving hours of sifting through search results.\n\n5. **Grammarly**: More than just a spell checker, Grammarly's AI-powered suggestions help improve writing clarity, tone, and style. It's indispensable for essays, reports, and emails.\n\n6. **Consensus**: An AI search engine for scientific research. It helps students find evidence-based answers from peer-reviewed studies, making it a reliable tool for academic papers.\n\n7. **Otter.ai**: This AI tool transcribes lectures and meetings in real-time. Students can focus on the discussion instead of taking notes, and later search the transcript for key terms.\n\n8. **Quizlet**: With its AI-powered learning modes, Quizlet creates personalized study plans and practice tests, adapting to your learning style to help you master any subject.\n\n9. **TutorAI**: An AI-powered tutor that can explain concepts on virtually any topic. You can ask follow-up questions and get detailed explanations, available 24/7.\n\n10. **Canva**: While known for design, Canva's AI features, like Magic Write and Magic Design, make creating stunning presentations, posters, and reports easier than ever. It's a must-have for visually communicating ideas.`,
+    isFeatured: true,
+  },
+  {
+    title: "How I Built a Blog That Makes $1k/Month",
+    coverImage: "https://picsum.photos/seed/blog-money/1200/630",
+    authorId: 'user_1',
+    publishedDate: "2024-07-15",
+    category: "Finance",
+    tags: ["Blogging", "Monetization", "SEO", "Side Hustle"],
+    excerpt: "A step-by-step guide on how I took a personal blog from zero to a consistent $1,000 per month through SEO, affiliate marketing, and targeted content.",
+    content: `Building a profitable blog feels like a distant dream to many, but it's more achievable than you think. A year ago, I started this blog with a simple goal: to share my knowledge and maybe make a little coffee money. Today, it generates a consistent four-figure monthly income. Here's how I did it.\n\n**Step 1: Niche Selection and Keyword Research**\nI didn't just write about what I loved; I wrote about what I loved and what people were searching for. I chose the "early-career software development" niche. I used tools like Ahrefs and Google Keyword Planner to find low-competition keywords with decent search volume. This is the foundation of SEO success.\n\n**Step 2: Content is King (and Queen)**\nI focused on creating high-quality, long-form content that comprehensively answered user questions. Each post is over 1500 words, well-researched, and includes practical examples. Consistency was key; I published two in-depth articles per week without fail.\n\n**Step 3: Monetization Strategy**\nMy income comes from three main sources:\n*   **Display Ads (Ezoic/AdSense):** Once I hit 10,000 monthly sessions, I applied for premium ad networks. This now accounts for about 40% of my income.\n*   **Affiliate Marketing:** I promote products I genuinely use and love, like hosting services, online courses, and software tools. This is about 50% of my income.\n*   **Digital Products:** I created a small eBook of "Coding Interview Cheatsheets" which brings in the remaining 10%.\n\n**Step 4: Building Authority and Backlinks**\nI engaged in guest posting on other tech blogs and participated in online developer communities. This not only drove referral traffic but also built valuable backlinks, which boosted my Google rankings. It's a slow grind, but the payoff is huge. Don't be afraid to put yourself out there!`,
+    isSponsored: true,
+  },
+  {
+    title: "Free Resources to Learn Python for Beginners",
+    coverImage: "https://picsum.photos/seed/python-learn/1200/630",
+    authorId: 'user_2',
+    publishedDate: "2024-07-10",
+    category: "Coding",
+    tags: ["Python", "Programming", "Beginners", "Free"],
+    excerpt: "You don't need to spend a fortune to learn Python. Here's a comprehensive list of the best free resources to take you from novice to proficient.",
+    content: `Python is one of the most popular and versatile programming languages in the world, and the demand for Python developers is always high. The best part? You can learn it entirely for free. Here's a curated list of top-tier resources.\n\n**1. The Official Python Tutorial (docs.python.org)**\nThe official documentation is the most accurate source of information. It's well-written, comprehensive, and a great place to start to understand the core concepts and syntax of the language.\n\n**2. FreeCodeCamp.org**\nFreeCodeCamp offers several full-length Python courses on YouTube and their platform, including "Python for Everybody" by the legendary Dr. Chuck. These courses cover everything from the basics to data structures, web development with Django, and data science.\n\n**3. Automate the Boring Stuff with Python**\nThis book by Al Sweigart is a fantastic resource that teaches Python through practical projects. The entire book is available to read for free online. It focuses on using Python to automate everyday tasks, making learning both practical and engaging.\n\n**4. Codecademy**\nCodecademy's free Python 2 course (while Python 3 is standard, the fundamentals are similar and valuable) provides an interactive learning experience where you can code directly in the browser. It's a great way to get hands-on experience without any setup.\n\n**5. W3Schools**\nFor quick references and simple explanations, W3Schools is invaluable. Their Python tutorial is straightforward, with lots of code examples that you can edit and run yourself.`,
+  },
+  {
+    title: "Daily Routine for Students Learning to Code",
+    coverImage: "https://picsum.photos/seed/coding-routine/1200/630",
+    authorId: 'user_1',
+    publishedDate: "2024-07-05",
+    category: "Coding",
+    tags: ["Productivity", "Students", "Coding", "Habits"],
+    excerpt: "Struggling to balance your studies with learning to code? This effective daily routine helps you make consistent progress without burning out.",
+    content: `Learning to code while juggling college or school coursework can feel overwhelming. The key to success isn't marathon coding sessions but building a sustainable, consistent daily routine. Here’s a template that has worked for many students.\n\n**Morning (7:00 AM - 8:00 AM): Review and Plan**\nBefore your classes or other commitments, spend 30-60 minutes reviewing what you learned the previous day. This reinforces concepts. Spend the last 10 minutes planning what specific, small coding task you'll tackle later in the day. Example: "Complete the 'for loops' module on FreeCodeCamp."\n\n**Afternoon (4:00 PM - 6:00 PM): Focused Learning & Practice**\nThis is your main coding block. Dedicate two hours to focused practice. Use the Pomodoro Technique (25 minutes on, 5 minutes off) to maintain concentration. This is where you work on your planned task. The goal is not to solve everything, but to make progress.\n\n**Evening (9:00 PM - 10:00 PM): Project-Based Application**\nDon't get stuck in "tutorial hell." Spend an hour in the evening applying what you've learned to a personal project. It could be a simple website, a small script, or even contributing a single line of code to an open-source project. This practical application solidifies your knowledge.\n\n**Key Principles:**\n*   **Consistency over Intensity:** 1-2 hours every day is better than 10 hours on a Saturday.\n*   **Be Specific:** Don't just say "I'll code today." Say "I'll build the navigation bar for my portfolio project."\n*   **Rest is Productive:** Don't skip sleep or breaks. Burnout is the enemy of progress.`,
+  },
+  {
+    title: "Introduction to React Hooks",
+    coverImage: "https://picsum.photos/seed/react-hooks/1200/630",
+    authorId: 'user_2',
+    publishedDate: "2024-06-28",
+    category: "Coding",
+    tags: ["React", "JavaScript", "Web Development"],
+    excerpt: "A beginner-friendly guide to understanding and using React Hooks like useState, useEffect, and useContext.",
+    content: "Content about React Hooks...",
+  },
+  {
+    title: "The Ultimate Guide to Personal Finance",
+    coverImage: "https://picsum.photos/seed/personal-finance/1200/630",
+    authorId: 'user_1',
+    publishedDate: "2024-06-20",
+    category: "Finance",
+    tags: ["Budgeting", "Investing", "Savings"],
+    excerpt: "Everything you need to know to manage your money effectively, from budgeting and saving to investing for the future.",
+    content: "Content about Personal Finance...",
+  },
+  {
+    title: "Is Tailwind CSS Worth It in 2025?",
+    coverImage: "https://picsum.photos/seed/tailwind-css/1200/630",
+    authorId: 'user_1',
+    publishedDate: "2024-06-15",
+    category: "Coding",
+    tags: ["CSS", "Web Development", "TailwindCSS"],
+    excerpt: "An in-depth analysis of the pros and cons of using Tailwind CSS for modern web development projects.",
+    content: "Content about Tailwind CSS...",
+  },
+  {
+    title: "How to Stay Productive While Working From Home",
+    coverImage: "https://picsum.photos/seed/wfh-productivity/1200/630",
+    authorId: 'user_2',
+    publishedDate: "2024-06-10",
+    category: "Productivity",
+    tags: ["Remote Work", "Habits", "Productivity"],
+    excerpt: "Practical tips and strategies to help you stay focused, motivated, and productive when working remotely.",
+    content: "Content about WFH Productivity...",
+  },
+  {
+    title: "Understanding Asynchronous JavaScript",
+    coverImage: "https://picsum.photos/seed/async-js/1200/630",
+    authorId: 'user_1',
+    publishedDate: "2024-06-05",
+    category: "Coding",
+    tags: ["JavaScript", "Async", "Promises"],
+    excerpt: "A comprehensive guide to async/await, Promises, and callbacks in JavaScript.",
+    content: "Content about Asynchronous JavaScript...",
+  },
+  {
+    title: "The Rise of AI in Financial Markets",
+    coverImage: "https://picsum.photos/seed/ai-finance/1200/630",
+    authorId: 'user_1',
+    publishedDate: "2024-05-30",
+    category: "Finance",
+    tags: ["AI", "Investing", "FinTech"],
+    excerpt: "Exploring how artificial intelligence is transforming stock trading, risk management, and financial analysis.",
+    content: "Content about AI in Finance...",
+  },
+  {
+    title: "Getting Started with Docker",
+    coverImage: "https://picsum.photos/seed/docker-start/1200/630",
+    authorId: 'user_2',
+    publishedDate: "2024-05-25",
+    category: "Tech",
+    tags: ["Docker", "DevOps", "Containers"],
+    excerpt: "A beginner's tutorial on containerizing your applications with Docker for consistent development and deployment.",
+    content: "Content about Docker...",
+  },
+];
+
+
+export const initialPosts: Post[] = rawPosts.map((post, index) => ({
+  ...post,
+  id: `post_${index + 1}`,
+  slug: slugify(post.title),
+  likes: Math.floor(Math.random() * 250) + 15,
+  comments: [],
+  status: 'published',
+  views: Math.floor(Math.random() * 5000) + 200,
+}));
